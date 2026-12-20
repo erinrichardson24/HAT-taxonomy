@@ -1,0 +1,6 @@
+id: performance-metrics
+label: Performance metrics
+type: dimension
+status: proposed
+definition: >-
+  How outcomes and processes of human-autonomy teams are measured: task and team performance, process measures, and measures of constructs.

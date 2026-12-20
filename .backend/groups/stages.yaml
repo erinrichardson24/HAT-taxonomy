@@ -1,0 +1,39 @@
+# Group definitions per stage. Edit freely before running assign_groups.py.
+# paths: taxonomy/ folders the group owns (drives CODEOWNERS).  seam: seams tag the group reviews.
+# bridge: groups from the previous stage that should each contribute a member (soft preference).
+instructors: [REPLACE-WITH-INSTRUCTOR-GITHUB-HANDLE]
+
+stages:
+  1:
+    1a: {scope: Human agent, paths: [human-agent]}
+    1b: {scope: Autonomous agent, paths: [autonomous-agent]}
+    1c: {scope: Embodiment and agent form, paths: [autonomous-agent]}
+    1d: {scope: Levels of automation and allocation, paths: [interaction-control]}
+    1e: {scope: Oversight modes and attention, paths: [interaction-control]}
+    1f: {scope: Trust, paths: [constructs]}
+    1g: {scope: Situation awareness, paths: [constructs]}
+    1h: {scope: Workload, paths: [constructs]}
+    1i: {scope: Human team structures and theories, paths: [team-structure]}
+    1j: {scope: Human team processes and emergent states, paths: [team-processes-states]}
+  2:
+    2a: {scope: Communication with autonomy, paths: [team-processes-states], bridge: [1i, 1j, 1b, 1c]}
+    2b: {scope: Coordination and team processes, paths: [team-processes-states], bridge: [1j, 1e]}
+    2c: {scope: Affective emergent states, paths: [team-processes-states, constructs], bridge: [1f, 1j]}
+    2d: {scope: Cognitive emergent states, paths: [team-processes-states, constructs], bridge: [1g, 1j]}
+    2e: {scope: Qualitative methods, paths: [measurement]}
+    2f: {scope: Quantitative measurement types, paths: [measurement], bridge: [1a, 1h]}
+    2g: {scope: Measuring trust, paths: [measurement], bridge: [1f]}
+    2h: {scope: Measuring SA and workload, paths: [measurement], bridge: [1g, 1h]}
+    2i: {scope: Team-level measurement, paths: [measurement], bridge: [1i, 1j]}
+    2j: {scope: Experimental HAT paradigms, paths: [measurement], bridge: [1b, 1d, 1e]}
+  3:
+    3a: {scope: "Seam: core vocabulary", seam: vocabulary}
+    3b: {scope: "Seam: team membership", seam: team-membership}
+    3c: {scope: "Seam: allocation and control", seam: allocation-control}
+    3d: {scope: "Seam: team composition", seam: composition}
+    3e: {scope: "Seam: embodiment and communication", seam: embodiment-communication}
+    3f: {scope: "Seam: construct integration", seam: construct-integration}
+    3g: {scope: "Seam: emerging constructs", seam: emerging-constructs}
+    3h: {scope: "Seam: measurement alignment and metrics", seam: measurement-alignment}
+    3i: {scope: "Seam: application cases", seam: application-cases, paths: [cases]}
+    3j: {scope: Visualization and final consistency}

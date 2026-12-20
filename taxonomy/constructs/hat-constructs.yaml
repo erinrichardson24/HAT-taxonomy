@@ -1,0 +1,6 @@
+id: hat-constructs
+label: HAT constructs
+type: dimension
+status: proposed
+definition: >-
+  Psychological and cognitive states used to explain or predict how humans and autonomy work together, such as trust, situation awareness, and workload. Each construct has one home here; other nodes link to it.

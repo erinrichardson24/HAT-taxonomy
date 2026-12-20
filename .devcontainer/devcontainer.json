@@ -1,0 +1,6 @@
+{
+  "name": "living-taxonomy",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install -r .backend/requirements.txt && git config core.hooksPath .backend/hooks",
+  "customizations": {"vscode": {"extensions": ["redhat.vscode-yaml"]}}
+}

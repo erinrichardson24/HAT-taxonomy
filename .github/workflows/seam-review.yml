@@ -1,0 +1,23 @@
+name: seam-review
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  request:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pyyaml
+      - name: Request reviews from the groups that own the tagged seams
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          files=$(gh pr diff "$PR" --name-only)
+          reviewers=$(python .backend/scripts/seam_reviewers.py "$AUTHOR" $files)
+          if [ -n "$reviewers" ]; then gh pr edit "$PR" --add-reviewer "$reviewers" || echo "Could not request some reviewers"; fi

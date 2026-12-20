@@ -1,0 +1,6 @@
+id: team-composition
+label: Team composition
+type: dimension
+status: proposed
+definition: >-
+  Who is on the team and how many, of what kind (human or autonomous), and in what structure of roles and relationships.

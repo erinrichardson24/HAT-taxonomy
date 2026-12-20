@@ -1,0 +1,6 @@
+id: human-capabilities
+label: Human capabilities
+type: dimension
+status: proposed
+definition: >-
+  Characteristics of the human team member that shape interaction with autonomy: how the human senses, processes information, and acts. Excludes team-level and system-level properties.

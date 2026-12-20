@@ -1,0 +1,6 @@
+id: cases
+label: Cases
+type: dimension
+status: proposed
+definition: >-
+  Specific systems, studies, or scenarios used to test the taxonomy. Each case is classified against other nodes and records where the fit is poor.

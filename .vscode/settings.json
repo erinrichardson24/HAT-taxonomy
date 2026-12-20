@@ -1,0 +1,4 @@
+{
+  "yaml.schemas": {".backend/schema/node.schema.json": "taxonomy/**/*.yaml"},
+  "files.exclude": {".backend": true, ".github": true, ".devcontainer": true, ".vscode": true}
+}

@@ -1,0 +1,6 @@
+id: embodiment
+label: Embodiment
+type: dimension
+status: proposed
+definition: >-
+  Whether and how an autonomous agent has a physical or virtual presence in the shared environment, such as a robot body, an avatar, or no presence beyond a software interface.

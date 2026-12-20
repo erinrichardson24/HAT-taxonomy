@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HAT taxonomy node",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "label", "type", "status", "definition"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Stable slug, same as the file name. Never rename; deprecate instead."
+    },
+    "label": {"type": "string", "minLength": 2, "maxLength": 40, "description": "Display name (poster limit: 40 characters)."},
+    "type": {"enum": ["dimension", "category", "construct", "metric", "case"]},
+    "parent_id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "id of the parent node. Omit for dimensions."},
+    "status": {"enum": ["proposed", "provisional", "stable", "contested", "deprecated"]},
+    "definition": {"type": "string", "minLength": 20, "maxLength": 500, "description": "Operational definition: say what is in and what is out."},
+    "aliases": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "sources": {"type": "array", "items": {"type": "string"}, "uniqueItems": true, "description": "Keys from sources.yaml."},
+    "source_definitions": {
+      "type": "array",
+      "description": "How individual sources define this term, when they differ.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "definition"],
+        "properties": {"source": {"type": "string"}, "definition": {"type": "string"}}
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "target"],
+        "properties": {
+          "type": {"enum": ["influences", "measured_by", "conflicts_with", "equivalent_to", "classified_as"]},
+          "target": {"type": "string"}
+        }
+      }
+    },
+    "seams": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Flag overlap areas that integration groups should review.",
+      "items": {"enum": ["vocabulary", "team-membership", "allocation-control", "composition", "embodiment-communication", "construct-integration", "emerging-constructs", "measurement-alignment", "application-cases"]}
+    },
+    "disagreement": {"type": "string", "description": "Required when status is contested: who disagrees, and about what."},
+    "deprecated_by": {"type": "string", "description": "Required when status is deprecated: id of the replacing node."},
+    "fit_notes": {"type": "string", "description": "Cases only: what fits and what does not."}
+  },
+  "allOf": [
+    {"if": {"properties": {"status": {"enum": ["provisional", "stable", "contested", "deprecated"]}}, "required": ["status"]},
+     "then": {"required": ["sources"], "properties": {"sources": {"minItems": 1}}}},
+    {"if": {"properties": {"status": {"const": "contested"}}, "required": ["status"]},
+     "then": {"required": ["disagreement"]}},
+    {"if": {"properties": {"status": {"const": "deprecated"}}, "required": ["status"]},
+     "then": {"required": ["deprecated_by"]}},
+    {"if": {"properties": {"type": {"enum": ["category", "construct", "metric", "case"]}}, "required": ["type"]},
+     "then": {"required": ["parent_id"]}},
+    {"if": {"properties": {"type": {"const": "case"}}, "required": ["type"]},
+     "then": {"required": ["fit_notes", "relations"]}}
+  ]
+}

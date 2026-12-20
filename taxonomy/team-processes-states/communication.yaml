@@ -1,0 +1,6 @@
+id: communication
+label: Communication
+type: dimension
+status: proposed
+definition: >-
+  How information and intent are exchanged among human and autonomous team members: channels, content, timing, and who initiates.

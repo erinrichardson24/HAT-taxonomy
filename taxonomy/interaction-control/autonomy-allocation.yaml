@@ -1,0 +1,6 @@
+id: autonomy-allocation
+label: Autonomy allocation
+type: dimension
+status: proposed
+definition: >-
+  How functions, authority, and control are divided between human and autonomous team members, and whether that division is fixed or changes during operation.
