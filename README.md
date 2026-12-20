@@ -31,6 +31,15 @@ seams: [vocabulary]               # optional: flag overlap areas for integration
 
 Contested nodes also need `disagreement`; deprecated nodes need `deprecated_by`; cases need `fit_notes` and a `classified_as` relation.
 
+## A source
+Add to `sources.yaml`. Keep the citation in double quotes (a colon would otherwise break the file).
+
+```yaml
+lee-see-2004:
+  citation: "Lee, J. D., & See, K. A. (2004). Trust in automation: Designing for appropriate reliance. Human Factors, 46(1), 50-80."
+  doi: 10.1518/hfes.46.1.50_30392   # no https://doi.org/ prefix
+```
+
 ## Rules of thumb
 - **One concept per file, one home per concept.** Link from elsewhere with `relations`; do not duplicate.
 - **Hierarchy is `parent_id`.** Folders only say which group reviews a file.

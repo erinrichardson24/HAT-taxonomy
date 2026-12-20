@@ -21,7 +21,7 @@ def read(path):
     except yaml.YAMLError as e:
         mark = getattr(e, "problem_mark", None)
         line = f" (line {mark.line + 1})" if mark else ""
-        errors.append((path.relative_to(ROOT).as_posix(), f"not valid YAML{line}: {getattr(e, 'problem', e)}"))
+        errors.append((path.relative_to(ROOT).as_posix(), f"not valid YAML{line}: {getattr(e, 'problem', e)}. Tip: put text containing a colon in double quotes"))
 
 
 # --- sources.yaml ---------------------------------------------------------
@@ -87,14 +87,14 @@ for where, n in nodes:
         errors.append((where, "a case needs at least one 'classified_as' relation"))
     if "deprecated_by" in n and n["deprecated_by"] not in ids:
         errors.append((where, f"deprecated_by '{n['deprecated_by']}' does not match any node"))
-    for key in n.get("sources", []) + [d["source"] for d in n.get("source_definitions", [])]:
+    for key in dict.fromkeys(n.get("sources", []) + [d["source"] for d in n.get("source_definitions", [])]):
         if key not in sources:
             errors.append((where, f"source '{key}' is not in sources.yaml"))
 
-# --- advisory: possible duplicates ----------------------------------------
+# --- advisory: possible duplicates (siblings are skipped: contrasting pairs are expected) ---
 names = [(where, n["id"], x.lower()) for where, n in nodes for x in [n["label"], *n.get("aliases", [])]]
 for (wa, ia, a), (_, ib, b) in combinations(names, 2):
-    if ia != ib and SequenceMatcher(None, a, b).ratio() >= 0.85:
+    if ia != ib and parent[ia] != parent[ib] and SequenceMatcher(None, a, b).ratio() >= 0.85:
         warnings.append((wa, f"'{a}' ({ia}) and '{b}' ({ib}) look very similar. Is one a duplicate?"))
 
 # --- report ---------------------------------------------------------------
