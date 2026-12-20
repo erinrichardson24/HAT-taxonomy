@@ -1,7 +1,7 @@
 # Group definitions per stage. Edit freely before running assign_groups.py.
 # paths: taxonomy/ folders the group owns (drives CODEOWNERS).  seam: seams tag the group reviews.
 # bridge: groups from the previous stage that should each contribute a member (soft preference).
-instructors: [REPLACE-WITH-INSTRUCTOR-GITHUB-HANDLE]
+instructors: [erinrichardson24]
 
 stages:
   1:
