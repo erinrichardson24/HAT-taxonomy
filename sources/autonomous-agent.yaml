@@ -1,0 +1,8 @@
+# Sources cited from taxonomy/autonomous-agent/ (and cited by key from anywhere).
+# One entry per paper. Keep entries in alphabetical order by key.
+parasuraman-2000:
+  citation: Parasuraman, R., Sheridan, T. B., & Wickens, C. D. (2000). A model for types and levels of human interaction with automation. IEEE Transactions on Systems, Man, and Cybernetics, Part A, 30(3), 286-297.
+  doi: 10.1109/3468.844354
+sheridan-verplank-1978:
+  citation: Sheridan, T. B., & Verplank, W. L. (1978). Human and computer control of undersea teleoperators. MIT Man-Machine Systems Laboratory.
+  no_identifier_reason: Technical report without a DOI

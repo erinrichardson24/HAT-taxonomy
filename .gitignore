@@ -1,3 +1,5 @@
 dist/
 __pycache__/
 .backend/groups/students.csv
+.DS_Store
+.idea/
