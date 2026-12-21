@@ -1,0 +1,8 @@
+# Sources cited from taxonomy/constructs/ (and cited by key from anywhere).
+# One entry per paper. Keep entries in alphabetical order by key.
+endsley-1995:
+  citation: Endsley, M. R. (1995). Toward a theory of situation awareness in dynamic systems. Human Factors, 37(1), 32-64.
+  doi: 10.1518/001872095779049543
+lee-see-2004:
+  citation: 'Lee, J. D., & See, K. A. (2004). Trust in automation: Designing for appropriate reliance. Human Factors, 46(1), 50-80.'
+  doi: 10.1518/hfes.46.1.50_30392

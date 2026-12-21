@@ -6,8 +6,22 @@ ROOT = Path(__file__).resolve().parents[2]
 BACKEND = ROOT / ".backend"
 
 
+class _Loader(yaml.SafeLoader):
+    """SafeLoader that rejects duplicate keys (plain YAML silently keeps the last one)."""
+
+    def construct_mapping(self, node, deep=False):
+        seen = set()
+        for key_node, _ in node.value:
+            key = self.construct_object(key_node, deep=True)
+            if key in seen:
+                raise yaml.constructor.ConstructorError(
+                    "while reading a mapping", node.start_mark, f"found duplicate key '{key}'", key_node.start_mark)
+            seen.add(key)
+        return super().construct_mapping(node, deep)
+
+
 def load_yaml(path):
-    return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    return yaml.load(Path(path).read_text(encoding="utf-8"), Loader=_Loader)
 
 
 def node_files():
@@ -20,7 +34,8 @@ def load_nodes():
 
 
 def load_sources():
-    return load_yaml(ROOT / "sources.yaml") or {}
+    """All sources from sources/<folder>.yaml, merged into one dict keyed by source key."""
+    return {k: v for p in sorted((ROOT / "sources").glob("*.yaml")) for k, v in (load_yaml(p) or {}).items()}
 
 
 def current_groups():

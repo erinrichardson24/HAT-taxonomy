@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check taxonomy/ and sources.yaml. Exits 1 on errors; warnings are advisory."""
+"""Check taxonomy/ and sources/. Exits 1 on errors; warnings are advisory."""
 import json
 import os
 import re
@@ -16,26 +16,56 @@ errors, warnings = [], []
 
 
 def read(path):
+    """File contents, or False (and an error recorded) if it is not valid YAML."""
     try:
         return load_yaml(path)
     except yaml.YAMLError as e:
         mark = getattr(e, "problem_mark", None)
         line = f" (line {mark.line + 1})" if mark else ""
-        errors.append((path.relative_to(ROOT).as_posix(), f"not valid YAML{line}: {getattr(e, 'problem', e)}. Tip: put text containing a colon in double quotes"))
+        tip = ". Tip: put text containing a colon in double quotes" if "mapping values" in str(getattr(e, "problem", "")) else ""
+        errors.append((path.relative_to(ROOT).as_posix(), f"not valid YAML{line}: {getattr(e, 'problem', e)}{tip}"))
+        return False
 
 
-# --- sources.yaml ---------------------------------------------------------
-sources = read(ROOT / "sources.yaml") or {}
-for key, s in sources.items():
-    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", str(key)):
-        errors.append(("sources.yaml", f"source key '{key}' should look like 'lee-see-2004'"))
-    if not isinstance(s, dict) or not s.get("citation"):
-        errors.append(("sources.yaml", f"'{key}' needs a citation"))
+# --- sources/<folder>.yaml (one file per taxonomy folder; entries keyed by source key) ---
+folders = {p.name for p in (ROOT / "taxonomy").iterdir() if p.is_dir()}
+sources, dois = {}, {}  # key -> entry ; doi -> key
+home = {}               # key -> file it lives in
+unreadable = False      # a sources file failed to parse (skip "missing source" follow-on errors)
+for path in sorted((ROOT / "sources").glob("*.yaml")):
+    where = path.relative_to(ROOT).as_posix()
+    entries = read(path)
+    if entries is False:
+        unreadable = True
         continue
-    if not any(s.get(k) for k in ("doi", "isbn", "url", "no_identifier_reason")):
-        errors.append(("sources.yaml", f"'{key}' needs a doi, isbn, url, or no_identifier_reason"))
-    if s.get("doi") and not re.fullmatch(r"10\.\d{4,9}/\S+", str(s["doi"])):
-        errors.append(("sources.yaml", f"'{key}' has a malformed DOI (expected like 10.1518/hfes.46.1.50_30392, no https://doi.org/ prefix)"))
+    if path.stem not in folders:
+        errors.append((where, f"file name must match a taxonomy folder: {', '.join(sorted(folders))}"))
+    if entries is not None and not isinstance(entries, dict):
+        errors.append((where, "should contain entries like 'lee-see-2004:' followed by indented fields"))
+        continue
+    for key, s in (entries or {}).items():
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", str(key)):
+            errors.append((where, f"source key '{key}' should look like 'lee-see-2004'"))
+        if key in home:
+            errors.append((where, f"'{key}' is already in {home[key]}: keep one entry"))
+            continue
+        home[key] = where
+        if not isinstance(s, dict) or not s.get("citation"):
+            errors.append((where, f"'{key}' needs a citation"))
+            continue
+        for extra in sorted(set(s) - {"citation", "doi", "isbn", "url", "no_identifier_reason"}):
+            errors.append((where, f"'{key}' has unknown field '{extra}'"))
+        if not any(s.get(k) for k in ("doi", "isbn", "url", "no_identifier_reason")):
+            errors.append((where, f"'{key}' needs a doi, isbn, url, or no_identifier_reason"))
+        if s.get("doi"):
+            doi = str(s["doi"]).lower()
+            if not re.fullmatch(r"10\.\d{4,9}/\S+", doi):
+                errors.append((where, f"'{key}' has a malformed DOI (expected like 10.1518/hfes.46.1.50_30392, no https://doi.org/ prefix)"))
+            elif doi in dois:
+                errors.append((where, f"'{key}' has the same DOI as '{dois[doi]}': keep one entry and cite its key"))
+            else:
+                dois[doi] = key
+        sources[key] = s
 
 # --- node files: format ---------------------------------------------------
 schema = Draft202012Validator(json.loads((BACKEND / "schema/node.schema.json").read_text()))
@@ -43,7 +73,10 @@ nodes, ids = [], set()  # nodes = schema-valid (file, node) pairs; ids = every i
 for path in node_files():
     where = path.relative_to(ROOT).as_posix()
     data = read(path)
+    if data is False:
+        continue
     if data is None:
+        errors.append((where, "file is empty"))
         continue
     problems = sorted(schema.iter_errors(data), key=lambda e: list(e.path))
     for e in problems:
@@ -88,8 +121,8 @@ for where, n in nodes:
     if "deprecated_by" in n and n["deprecated_by"] not in ids:
         errors.append((where, f"deprecated_by '{n['deprecated_by']}' does not match any node"))
     for key in dict.fromkeys(n.get("sources", []) + [d["source"] for d in n.get("source_definitions", [])]):
-        if key not in sources:
-            errors.append((where, f"source '{key}' is not in sources.yaml"))
+        if key not in sources and not unreadable:
+            errors.append((where, f"source '{key}' is not in any file in sources/"))
 
 # --- advisory: possible duplicates (siblings are skipped: contrasting pairs are expected) ---
 names = [(where, n["id"], x.lower()) for where, n in nodes for x in [n["label"], *n.get("aliases", [])]]

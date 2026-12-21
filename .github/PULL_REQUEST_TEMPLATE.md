@@ -8,7 +8,7 @@ Parent node and why it is the right parent:
 Closest existing nodes (by id) and how this one differs:
 
 ## Evidence
-Source keys used (from `sources.yaml`), or why none yet (then use `status: proposed`):
+Source keys used (entries in `sources/`), or why none yet (then use `status: proposed`):
 
 ## Challenges
 Anything that does not fit cleanly? Add a `case` node, or set `status: contested` and fill in `disagreement`.

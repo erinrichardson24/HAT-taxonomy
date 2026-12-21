@@ -16,7 +16,7 @@
     "status": {"enum": ["proposed", "provisional", "stable", "contested", "deprecated"]},
     "definition": {"type": "string", "minLength": 20, "maxLength": 500, "description": "Operational definition: say what is in and what is out."},
     "aliases": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
-    "sources": {"type": "array", "items": {"type": "string"}, "uniqueItems": true, "description": "Keys from sources.yaml."},
+    "sources": {"type": "array", "items": {"type": "string"}, "uniqueItems": true, "description": "Source keys defined in sources/*.yaml."},
     "source_definitions": {
       "type": "array",
       "description": "How individual sources define this term, when they differ.",
