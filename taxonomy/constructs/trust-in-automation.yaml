@@ -1,0 +1,10 @@
+id: trust-in-automation
+label: Trust in automation
+type: construct
+parent_id: hat-constructs
+status: provisional
+definition: >-
+  The attitude that an automated agent will help achieve an individual's goals
+  in a situation characterized by uncertainty and vulnerability.
+sources: [lee-see-2004]
+seams: [construct-integration]
