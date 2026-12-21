@@ -2,6 +2,7 @@
 
 A shared, version-controlled taxonomy for human-autonomy teaming (HAT).
 Built collaboratively by the ASEN 6519 class at CU Aerospace Engineering Sciences in Spring 2027.
+
 Instructor: Prof. Katya Arquilla; TA: Erin Richardson
 
 HAT terms such as *autonomy*, *agency*, and *team* mean different things across aerospace, robotics, computer science, psychology, and human factors. 
