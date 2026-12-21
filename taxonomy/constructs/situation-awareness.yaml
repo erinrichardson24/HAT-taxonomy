@@ -1,0 +1,11 @@
+id: situation-awareness
+label: Situation awareness
+type: construct
+parent_id: hat-constructs
+status: provisional
+definition: >-
+  Perception of elements in the environment, comprehension of their meaning, and
+  projection of their status in the near future.
+aliases: [SA]
+sources: [endsley-1995]
+seams: [construct-integration]
